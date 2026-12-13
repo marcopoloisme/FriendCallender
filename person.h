@@ -13,23 +13,34 @@ class person {
         int reminderInterval;
         std::string notes;
 
+
     public:
         //constructer
         person(std::string initialName, std::string initialAllergies, std::chrono::year_month_day initialBirthday, std::chrono::year_month_day initialDateOfLastContact, int initialReminderInterval, std::string initialNotes)
         {
-            name = initialName;
-            allergies = initialAllergies;
+            newName = input_scrubber(newName);
+            name = newName;
+            
+            newAllergies = input_scrubber(newAllergies);
+            allergies = newAllergies;
+            
             birthday = initialBirthday;
+            
             dateOfLastContact = initialDateOfLastContact;
+            
             reminderInterval = initialReminderInterval;
-            notes = initialNotes;
+            
+            newNotes = input_scrubber(newNotes);
+            notes = newNotes;
         }
 
         void set_name(std::string newName){
+            newName = input_scrubber(newName);
             name = newName;
         }
 
         void set_allergies(std::string newAllergies){
+            newAllergies = input_scrubber(newAllergies);
             allergies = newAllergies;
         }
 
@@ -46,6 +57,7 @@ class person {
         }
 
         void set_notes(std::string newNotes){
+            newNotes = input_scrubber(newNotes);
             notes = newNotes;
         }
 
